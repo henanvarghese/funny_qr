@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Processing Payment</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f3f6;
+      text-align: center;
+      margin-top: 80px;
+    }
+
+    .card {
+      background: white;
+      width: 320px;
+      margin: auto;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .loading {
+      font-size: 18px;
+      color: #555;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card" id="box">
+  <h2>💳 Processing Payment</h2>
+  <p class="loading">Connecting to bank...</p>
+</div>
+
+<script>
+const jokes = [
+  "Insufficient Friendship Balance 😂",
+  "Too broke to pay 💸",
+  "Nice try 😏",
+  "Bank said: LOL no 😂"
+];
+
+setTimeout(() => {
+  const random = jokes[Math.floor(Math.random()*jokes.length)];
+
+  document.getElementById("box").innerHTML = `
+    <h2 style="color:red;">❌ Payment Failed</h2>
+    <p><b>To:</b> Henan Varghese</p>
+    <p><b>Amount:</b> ₹500</p>
+    <p style="color:red;">Reason: ${random}</p>
+  `;
+}, 3000);
+</script>
+
+</body>
+</html>
